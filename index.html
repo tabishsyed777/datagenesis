@@ -8,42 +8,60 @@
 <script defer src="samples.js"></script><script defer src="viewer.js"></script>
 </head>
 <body>
-<header><nav class="wrap"><a class="brand" href="#top"><img src="mark.svg" width="32" height="32" alt="">DataGenesis</a><a href="#workflow">Workflow</a><a href="#results">Results</a><a class="github" href="https://github.com/tabishsyed777/datagenesis">GitHub ↗</a></nav></header>
+<header><nav class="wrap" aria-label="Primary"><a class="brand" href="#top"><img src="mark.svg" width="32" height="32" alt=""><span>DataGenesis</span></a><div class="nav-links"><a href="#workflow">Workflow</a><a href="#results">Results</a><a href="#about">About</a><a class="github" href="https://github.com/tabishsyed777/datagenesis">GitHub <span aria-hidden="true">↗</span></a></div></nav></header>
 <main id="top">
-<section class="wrap hero">
-<div class="intro"><div class="kicker"><i></i> Industrial vision lab &nbsp; / &nbsp; v1.0 beta</div>
+<section class="hero-band">
+<div class="wrap hero">
+<div class="intro"><div class="kicker"><i></i> Industrial vision lab &nbsp;/&nbsp; v1.0 beta</div>
 <h1>Synthetic defects.<br><em>Real tests.</em></h1>
 <p>Generate labeled defects on metal surfaces. Then measure what they change on real inspection images.</p>
-<div class="actions"><a class="cta" href="datagenesis-samples.zip" download>Download samples <span>↓</span></a><a class="link" href="#results">See the results ↘</a></div>
+<div class="actions"><a class="cta" href="datagenesis-samples.zip" download>Download samples <span aria-hidden="true">↓</span></a><a class="link" href="#results">See the results <span aria-hidden="true">↘</span></a></div>
 <small>5 images · PNG masks · YOLO + COCO · 470 KB</small>
 </div>
 <div class="instrument" id="viewer">
-<div class="row"><strong>Sample inspector</strong><div class="switch"><button id="image" aria-pressed="true">Image</button><button id="mask" aria-pressed="false">Mask</button></div></div>
+<div class="row"><strong>Sample inspector</strong><div class="switch"><button id="image" type="button" aria-pressed="true">Image</button><button id="mask" type="button" aria-pressed="false">Mask</button></div></div>
 <div class="stage"><img id="sample" src="samples/crack-images.png" alt="Synthetic crack on brushed steel" width="256" height="256"><div id="box"><span id="tag">Crack</span></div><span class="counter" id="counter"></span><span class="dimensions">256 × 256</span></div>
-<div class="row controls"><button id="back" aria-label="Previous sample">←</button><div id="options"></div><button id="next" aria-label="Next sample">→</button></div>
+<div class="row controls"><button id="back" type="button" aria-label="Previous sample">←</button><div id="options"></div><button id="next" type="button" aria-label="Next sample">→</button></div>
 <div class="readout" aria-live="polite" id="coordinates"></div>
+</div>
 </div>
 </section>
 <div class="band" id="workflow"><section class="wrap">
-<div class="kicker">01 &nbsp; / &nbsp; Workflow</div><h2>From one surface to a test set.</h2>
+<div class="kicker">01 &nbsp;/&nbsp; Workflow</div><h2>From one surface to a test set.</h2>
 <div class="steps">
-<article><svg viewBox="0 0 96 68" aria-hidden="true"><path d="m5 43 43 20 43-20M5 33l43 20 43-20M5 23 48 3l43 20-43 20Z"/><path class="blue" d="m28 22 13-2 4 5 21-4-5 7"/></svg><h3>Generate</h3><p>Start with a clean photo or simulated steel. Add scratches, cracks, dents, rust or stains. Vary lighting and sensor noise.</p></article>
-<article><svg viewBox="0 0 96 68" aria-hidden="true"><path d="M9 21V6h15m48 0h15v15m0 26v15H72m-48 0H9V47M21 42l20-15 7 11 27-18"/><path class="blue" d="M24 19h48v30H24z"/></svg><h3>Annotate</h3><p>Review the pixels changed by each defect. Adjust its bounding box before exporting masks and training labels.</p></article>
-<article><svg viewBox="0 0 96 68" aria-hidden="true"><path d="M7 6v54h82M19 51V38h10v13m14 0V25h10v26m14 0V12h10v39"/><path class="blue" d="m14 26 19-9 11 2L65 5"/></svg><h3>Evaluate</h3><p>Compare training strategies on held-out images. Keep a new model only when its validation score improves.</p></article>
+<article><svg viewBox="0 0 96 68" aria-hidden="true"><path d="m5 43 43 20 43-20M5 33l43 20 43-20M5 23 48 3l43 20-43 20Z"/><path class="accent" d="m28 22 13-2 4 5 21-4-5 7"/></svg><h3>Generate</h3><p>Start with a clean photo or simulated steel. Add scratches, cracks, dents, rust or stains. Vary lighting and sensor noise.</p></article>
+<article><svg viewBox="0 0 96 68" aria-hidden="true"><path d="M9 21V6h15m48 0h15v15m0 26v15H72m-48 0H9V47M21 42l20-15 7 11 27-18"/><path class="accent" d="M24 19h48v30H24z"/></svg><h3>Annotate</h3><p>Review the pixels changed by each defect. Adjust its bounding box before exporting masks and training labels.</p></article>
+<article><svg viewBox="0 0 96 68" aria-hidden="true"><path d="M7 6v54h82M19 51V38h10v13m14 0V25h10v26m14 0V12h10v39"/><path class="accent" d="m14 26 19-9 11 2L65 5"/></svg><h3>Evaluate</h3><p>Compare training strategies on held-out images. Keep a new model only when its validation score improves.</p></article>
 </div></section></div>
-<section class="wrap research" id="results"><div><div class="kicker">02 &nbsp; / &nbsp; Benchmark</div><h2>Did synthetic data help?</h2>
+<section class="wrap research" id="results"><div><div class="kicker">02 &nbsp;/&nbsp; Benchmark</div><h2>Did synthetic data help?</h2>
 <p>In our punching-defect test, real images alone scored slightly higher. Adding simulated holes lowered mean F1 by 0.13 percentage points.</p>
-<a class="link" href="benchmark.json" download>Download the measurements ↓</a></div>
-<div><div class="row"><strong>Punching defects</strong><small>Mean F1</small></div>
+<a class="link" href="benchmark.json" download>Download the measurements <span aria-hidden="true">↓</span></a></div>
+<div class="bench-panel"><div class="row"><strong>Punching defects</strong><small>Mean F1</small></div>
 <div class="bars">
-<div style="--value:97.70%"><span>Real only</span>97.70%</div>
-<div style="--value:97.57%"><span>Real + synthetic</span>97.57%</div>
-<div style="--value:96.93%"><span>Real + flips</span>96.93%</div>
-<div style="--value:64.16%"><span>Synthetic only</span>64.16%</div>
+<div style="--value:97.70%"><span>Real only</span><b>97.70%</b></div>
+<div style="--value:97.57%"><span>Real + synthetic</span><b>97.57%</b></div>
+<div style="--value:96.93%"><span>Real + flips</span><b>96.93%</b></div>
+<div style="--value:64.16%"><span>Synthetic only</span><b>64.16%</b></div>
 </div>
 <small>120 held-out CR7-DET images · 3 seeds · IoU ≥ 0.50</small>
 <details><summary>Method and limitations</summary><p>Each run used 100 training images per source and 80 real validation images to select a threshold. Mixed training combined 100 real and 100 synthetic images. The test set contained 60 images with punching defects and 60 with other defects. The split was by image, with no guarantee of separate production lots.</p><p>The separate seven-class model scored 32.54% macro F1 on 140 test images and missed all labeled dents. These research results do not establish factory readiness.</p>
 <p>Source: Jiang &amp; Wang, <a href="https://doi.org/10.5281/zenodo.14264153">CR7-DET ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></details></div></section>
+<div class="band about-band" id="about"><section class="wrap about">
+<div class="about-head">
+<div class="kicker">03 &nbsp;/&nbsp; About</div>
+<h2>By Tabish Syed</h2>
+<p class="about-meta">Founder of DataGenesis · Mumbai</p>
+</div>
+<div class="about-body">
+<p>I build environments for reinforcement learning, evaluate AI agents, and work on reliable machine learning systems. I built DataGenesis to answer a practical question. Can simulated defects help a model spot real ones?</p>
+<ul class="about-links">
+<li><a href="mailto:tabishsyed05@gmail.com"><span class="link-label">Email</span><span class="link-value">tabishsyed05@gmail.com ↗</span></a></li>
+<li><a href="https://tabishsyed777.github.io/tabz-/" target="_blank" rel="noopener noreferrer"><span class="link-label">Portfolio</span><span class="link-value">Explore my work ↗</span></a></li>
+<li><a href="https://github.com/tabishsyed777" target="_blank" rel="noopener noreferrer"><span class="link-label">GitHub</span><span class="link-value">@tabishsyed777 ↗</span></a></li>
+<li><a href="https://www.linkedin.com/in/tabish-syed-52970325b/" target="_blank" rel="noopener noreferrer"><span class="link-label">LinkedIn</span><span class="link-value">Tabish Syed ↗</span></a></li>
+</ul>
+</div>
+</section></div>
 </main>
-<footer><div class="wrap row"><a class="brand" href="#top"><img src="mark.svg" width="26" alt="">DataGenesis</a><small>Local research software · Private beta</small><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap row"><a class="brand" href="#top"><img src="mark.svg" width="26" height="26" alt=""><span>DataGenesis</span></a><small>Local research software · Private beta</small><a href="#top">Back to top ↑</a></div></footer>
 </body></html>
