@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DataGenesis — Synthetic data for industrial vision</title>
+<meta name="description" content="Inspect synthetic surface defects, download annotated samples and explore real steel detection benchmarks from DataGenesis.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="samples.js"></script><script defer src="viewer.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#top"><img src="mark.svg" width="32" height="32" alt="">DataGenesis</a><a href="#workflow">Workflow</a><a href="#results">Results</a><a class="github" href="https://github.com/tabishsyed777/datagenesis">GitHub ↗</a></nav></header>
+<main id="top">
+<section class="wrap hero">
+<div class="intro"><div class="kicker"><i></i> Industrial vision lab &nbsp; / &nbsp; v1.0 beta</div>
+<h1>Synthetic defects.<br><em>Real tests.</em></h1>
+<p>Generate labeled defects on metal surfaces. Then measure what they change on real inspection images.</p>
+<div class="actions"><a class="cta" href="datagenesis-samples.zip" download>Download samples <span>↓</span></a><a class="link" href="#results">See the results ↘</a></div>
+<small>5 images · PNG masks · YOLO + COCO · 470 KB</small>
+</div>
+<div class="instrument" id="viewer">
+<div class="row"><strong>Sample inspector</strong><div class="switch"><button id="image" aria-pressed="true">Image</button><button id="mask" aria-pressed="false">Mask</button></div></div>
+<div class="stage"><img id="sample" src="samples/crack-images.png" alt="Synthetic crack on brushed steel" width="256" height="256"><div id="box"><span id="tag">Crack</span></div><span class="counter" id="counter"></span><span class="dimensions">256 × 256</span></div>
+<div class="row controls"><button id="back" aria-label="Previous sample">←</button><div id="options"></div><button id="next" aria-label="Next sample">→</button></div>
+<div class="readout" aria-live="polite" id="coordinates"></div>
+</div>
+</section>
+<div class="band" id="workflow"><section class="wrap">
+<div class="kicker">01 &nbsp; / &nbsp; Workflow</div><h2>From one surface to a test set.</h2>
+<div class="steps">
+<article><svg viewBox="0 0 96 68" aria-hidden="true"><path d="m5 43 43 20 43-20M5 33l43 20 43-20M5 23 48 3l43 20-43 20Z"/><path class="blue" d="m28 22 13-2 4 5 21-4-5 7"/></svg><h3>Generate</h3><p>Start with a clean photo or simulated steel. Add scratches, cracks, dents, rust or stains. Vary lighting and sensor noise.</p></article>
+<article><svg viewBox="0 0 96 68" aria-hidden="true"><path d="M9 21V6h15m48 0h15v15m0 26v15H72m-48 0H9V47M21 42l20-15 7 11 27-18"/><path class="blue" d="M24 19h48v30H24z"/></svg><h3>Annotate</h3><p>Review the pixels changed by each defect. Adjust its bounding box before exporting masks and training labels.</p></article>
+<article><svg viewBox="0 0 96 68" aria-hidden="true"><path d="M7 6v54h82M19 51V38h10v13m14 0V25h10v26m14 0V12h10v39"/><path class="blue" d="m14 26 19-9 11 2L65 5"/></svg><h3>Evaluate</h3><p>Compare training strategies on held-out images. Keep a new model only when its validation score improves.</p></article>
+</div></section></div>
+<section class="wrap research" id="results"><div><div class="kicker">02 &nbsp; / &nbsp; Benchmark</div><h2>Did synthetic data help?</h2>
+<p>In our punching-defect test, real images alone scored slightly higher. Adding simulated holes lowered mean F1 by 0.13 percentage points.</p>
+<a class="link" href="benchmark.json" download>Download the measurements ↓</a></div>
+<div><div class="row"><strong>Punching defects</strong><small>Mean F1</small></div>
+<div class="bars">
+<div style="--value:97.70%"><span>Real only</span>97.70%</div>
+<div style="--value:97.57%"><span>Real + synthetic</span>97.57%</div>
+<div style="--value:96.93%"><span>Real + flips</span>96.93%</div>
+<div style="--value:64.16%"><span>Synthetic only</span>64.16%</div>
+</div>
+<small>120 held-out CR7-DET images · 3 seeds · IoU ≥ 0.50</small>
+<details><summary>Method and limitations</summary><p>Each run used 100 training images per source and 80 real validation images to select a threshold. Mixed training combined 100 real and 100 synthetic images. The test set contained 60 images with punching defects and 60 with other defects. The split was by image, with no guarantee of separate production lots.</p><p>The separate seven-class model scored 32.54% macro F1 on 140 test images and missed all labeled dents. These research results do not establish factory readiness.</p>
+<p>Source: Jiang &amp; Wang, <a href="https://doi.org/10.5281/zenodo.14264153">CR7-DET ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></details></div></section>
+</main>
+<footer><div class="wrap row"><a class="brand" href="#top"><img src="mark.svg" width="26" alt="">DataGenesis</a><small>Local research software · Private beta</small><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

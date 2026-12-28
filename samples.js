@@ -1,0 +1,1 @@
+const samples = [{"kind": "scratch", "seed": 47, "box": [68, 91, 124, 85], "i": 5}, {"kind": "crack", "seed": 438, "box": [62, 72, 132, 116], "i": 396}, {"kind": "dent", "seed": 854, "box": [72, 83, 94, 105], "i": 812}, {"kind": "rust", "seed": 870, "box": [92, 78, 81, 107], "i": 828}, {"kind": "stain", "seed": 56, "box": [89, 62, 99, 117], "i": 14}];
