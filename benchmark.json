@@ -208,5 +208,10 @@
       }
     }
   },
-  "method": "Punching specialist: mean per-seed F1, 120 real test images. Seven-class test: seed 44, 140 images. IoU >= 0.50."
+  "method": "Punching specialist: mean per-seed F1, 120 real test images. Seven-class test: seed 44, 140 images. IoU >= 0.50.",
+  "hybrid_comparison": {
+    "images": 280,
+    "previous": 0.3731310185320474,
+    "hybrid": 0.47277572717032346
+  }
 }
