@@ -390,3 +390,37 @@ animation-duration:.001ms !important;
 .stage.is-switching img{opacity:1;transform:translateY(-50%) scale(1)}
 .cta:hover,.github:hover,article:hover,.about-links a:hover,#options button:hover{transform:none}
 }
+
+/* Responsive presentation and keyboard navigation */
+.hero-band {
+ background:radial-gradient(ellipse at 85% 46%,#d6e3ff 0%,transparent 48%),
+ linear-gradient(115deg,#fff 20%,#f2f6ff);
+}
+.hero-band .hero { position:relative;z-index:1 }
+.intro h1 { letter-spacing:-.058em; line-height:1.02 }
+.intro h1 em { background-image:linear-gradient(110deg,#1d48c9,#6143d7) }
+.intro p { color:#3d4d63;max-width:38ch;line-height:1.6 }
+.instrument { background:#111e34;color:#f1f5ff;border:1px solid #354867;box-shadow:0 36px 54px -23px #17356866,0 0 0 6px #ffffffb0 }
+.instrument .row strong,.instrument .readout { color:#edf3ff }
+.instrument .readout { font-variant-numeric:tabular-nums }
+.instrument .switch { background:#233554 }
+.instrument .switch button { color:#dfeaff }
+.instrument .switch button[aria-pressed=true] { background:#cbdfff;color:#10254a }
+.instrument .stage { border-block:1px solid #4b5d76 }
+.instrument .controls button { min-height:34px }
+.instrument #options button[aria-pressed=true] { outline:2px solid #8bbcff;outline-offset:2px }
+.intro .cta { background:#214cdc;box-shadow:0 8px 18px -8px #1b42ac88 }
+.intro .cta:hover {background:#183297}
+@media(max-width:700px){
+ .intro p {margin-inline:auto}
+ .hero-band .hero {gap:34px}
+ .instrument {box-shadow:0 14px 32px -12px #17356866}
+}
+:where(a,button,input,select,summary,textarea,[tabindex]):focus-visible {
+  outline: 3px solid #4c86ff;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html, body { scroll-behavior: auto !important }
+  :where(a,button,input,select,summary) { transition: none !important }
+}
