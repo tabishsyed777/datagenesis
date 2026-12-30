@@ -14,7 +14,7 @@
 <div class="wrap hero">
 <div class="intro"><div class="kicker"><i></i> Industrial vision lab &nbsp;/&nbsp; Studio 2.0 beta</div>
 <h1>Synthetic defects.<br><em>Real tests.</em></h1>
-<p>Generate labeled defects on metal surfaces. Then measure what they change on real inspection images.</p>
+<p>DataGenesis helps quality teams test whether simulated cracks, scratches and dents can teach a camera system to catch defects on real parts.</p>
 <div class="actions"><a class="cta" href="datagenesis-samples.zip" download>Download samples <span aria-hidden="true">↓</span></a><a class="link" href="#results">See the results <span aria-hidden="true">↘</span></a></div>
 <small>5 images · PNG masks · YOLO + COCO · 470 KB</small>
 </div>
@@ -26,15 +26,26 @@
 </div>
 </div>
 </section>
+<section class="wrap field-guide" aria-labelledby="guide-heading">
+<div><div class="kicker">Client guide &nbsp; / &nbsp; Visual inspection</div>
+<h2 id="guide-heading">What if your line rarely produces a bad part?</h2>
+<p>A camera might capture thousands of clean steel panels before it sees a single crack. That leaves a team with very few examples of the defect it most needs to catch.</p>
+<p>DataGenesis adds simulated damage to a surface and records where it placed each defect. You can use those labels to train a detector, then check its results against real inspection images.</p>
+<a class="link" href="#viewer">Inspect a sample ↑</a></div>
+<div class="sample-key"><h3>Inside the sample pack</h3>
+<dl><dt>01 &nbsp; Surface images</dt><dd>Five examples show a scratch, crack, dent, rust patch and stain. Use the arrows in the inspector to compare them.</dd>
+<dt>02 &nbsp; Pixel masks</dt><dd>Choose Mask to isolate the changed pixels. Look at the ends of a thin crack to see how closely the label follows its shape.</dd>
+<dt>03 &nbsp; Detection labels</dt><dd>COCO records boxes in pixels. YOLO expresses their centers and sizes relative to the image. Choose the format your training tools accept.</dd></dl></div>
+</section>
 <div class="band" id="workflow"><section class="wrap">
-<div class="kicker">01 &nbsp;/&nbsp; Workflow</div><h2>From one surface to a test set.</h2>
+<div class="kicker">01 &nbsp;/&nbsp; Workflow</div><h2>From one surface to a test set.</h2><p class="scope-note">The private studio handles generation and editing. This public showcase lets you inspect and download examples and review a separate experiment on punching defects.</p>
 <div class="steps">
 <article><svg viewBox="0 0 96 68" aria-hidden="true"><path d="m5 43 43 20 43-20M5 33l43 20 43-20M5 23 48 3l43 20-43 20Z"/><path class="accent" d="m28 22 13-2 4 5 21-4-5 7"/></svg><h3>Generate</h3><p>Describe a batch in plain English. Preview scratches, cracks, dents, rust or stains on steel, aluminum or an uploaded surface.</p></article>
 <article><svg viewBox="0 0 96 68" aria-hidden="true"><path d="M9 21V6h15m48 0h15v15m0 26v15H72m-48 0H9V47M21 42l20-15 7 11 27-18"/><path class="accent" d="M24 19h48v30H24z"/></svg><h3>Annotate</h3><p>Review suggested labels and edit outlines. Check mask coverage and class balance before exporting YOLO and COCO annotations.</p></article>
 <article><svg viewBox="0 0 96 68" aria-hidden="true"><path d="M7 6v54h82M19 51V38h10v13m14 0V25h10v26m14 0V12h10v39"/><path class="accent" d="m14 26 19-9 11 2L65 5"/></svg><h3>Evaluate</h3><p>Compare training strategies on held-out images. Keep a new model only when its validation score improves.</p></article>
 </div></section></div>
 <section class="wrap research" id="results"><div><div class="kicker">02 &nbsp;/&nbsp; Benchmark</div><h2>Did synthetic data help?</h2>
-<p>In our punching-defect test, real images alone scored slightly higher. Adding simulated holes lowered mean F1 by 0.13 percentage points.</p>
+<p>In our punching-defect test, real images alone scored slightly higher. Adding simulated holes lowered mean F1 by 0.13 percentage points.</p><p>F1 balances how many true defects the detector catches with how often its alerts are correct. For this test, we would keep the real-only model. Before trying a new mix on your line, compare missed defects and false alarms on images from a separate production lot.</p>
 <a class="link" href="benchmark.json" download>Download the measurements <span aria-hidden="true">↓</span></a></div>
 <div class="bench-panel"><div class="row"><strong>Punching defects</strong><small>Mean F1</small></div>
 <div class="bars">

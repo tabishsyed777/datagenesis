@@ -445,3 +445,13 @@ animation-duration:.001ms !important;
  #founder {flex-direction:column;width:100%;padding:24px 16px;border-radius:14px}
  #founder .bio-links a {font-size:13px;min-height:44px;gap:10px}
 }
+
+.field-guide {display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,110px);align-items:center;padding-block:clamp(50px,7vw,112px)}
+.field-guide h2 {font-size:clamp(32px,3.6vw,54px);line-height:1.08;letter-spacing:-.05em;margin:22px 0}
+.field-guide p,.sample-key dd,.scope-note {color:#45546a;font-size:17px;line-height:1.66;max-width:66ch}
+.sample-key {background:linear-gradient(135deg,#101e35,#19356a);color:white;border-radius:24px;padding:clamp(22px,3vw,42px)}
+.sample-key h3 {color:white;font-size:24px;margin:0}
+.sample-key dt {border-top:1px solid #ffffff36;padding-top:16px;margin-top:18px;color:#b4d7ff;font-weight:650}
+.sample-key dd {color:#e6eeff;margin:6px 0 0;font-size:16px}
+#viewer {scroll-margin-top:100px}
+@media(max-width:820px){.field-guide{grid-template-columns:1fr}.field-guide p,.scope-note{font-size:16px}}
