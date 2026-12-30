@@ -12,14 +12,14 @@
 <main id="top">
 <section class="hero-band">
 <div class="wrap hero">
-<div class="intro"><div class="kicker"><i></i> Industrial vision lab &nbsp;/&nbsp; Studio 2.0 beta</div>
+<div class="intro"><div class="kicker"><i></i> Industrial vision &nbsp;/&nbsp; Studio 2.0 beta</div>
 <h1>Synthetic defects.<br><em>Real tests.</em></h1>
-<p>DataGenesis helps quality teams test whether simulated cracks, scratches and dents can teach a camera system to catch defects on real parts.</p>
+<p>Can a simulated crack help a camera spot a real one? Inspect the labels, download five examples and see how a detector performed on real steel.</p>
 <div class="actions"><a class="cta" href="datagenesis-samples.zip" download>Download samples <span aria-hidden="true">↓</span></a><a class="link" href="#results">See the results <span aria-hidden="true">↘</span></a></div>
 <small>5 images · PNG masks · YOLO + COCO · 470 KB</small>
 </div>
 <div class="instrument" id="viewer">
-<div class="row"><strong>Sample inspector</strong><div class="switch"><button id="image" type="button" aria-pressed="true">Image</button><button id="mask" type="button" aria-pressed="false">Mask</button></div></div>
+<div class="row"><strong>Defect inspector</strong><div class="switch"><button id="image" type="button" aria-pressed="true">Image</button><button id="mask" type="button" aria-pressed="false">Mask</button></div></div>
 <div class="stage"><img id="sample" src="samples/crack-images.png" alt="Synthetic crack on brushed steel" width="256" height="256"><div id="box"><span id="tag">Crack</span></div><span class="counter" id="counter"></span><span class="dimensions">256 × 256</span></div>
 <div class="row controls"><button id="back" type="button" aria-label="Previous sample">←</button><div id="options"></div><button id="next" type="button" aria-label="Next sample">→</button></div>
 <div class="readout" aria-live="polite" id="coordinates"></div>
@@ -32,7 +32,7 @@
 <p>A camera might capture thousands of clean steel panels before it sees a single crack. That leaves a team with very few examples of the defect it most needs to catch.</p>
 <p>DataGenesis adds simulated damage to a surface and records where it placed each defect. You can use those labels to train a detector, then check its results against real inspection images.</p>
 <a class="link" href="#viewer">Inspect a sample ↑</a></div>
-<div class="sample-key"><h3>Inside the sample pack</h3>
+<div class="sample-key"><h3>Inside the sample pack</h3><div class="sample-pair"><figure><img loading="lazy" width="256" height="256" src="samples/crack-images.png" alt="Synthetic crack on steel"><figcaption>01 / Image</figcaption></figure><figure><img loading="lazy" width="256" height="256" src="samples/crack-masks.png" alt="Matching pixel mask for the crack"><figcaption>02 / Mask</figcaption></figure></div>
 <dl><dt>01 &nbsp; Surface images</dt><dd>Five examples show a scratch, crack, dent, rust patch and stain. Use the arrows in the inspector to compare them.</dd>
 <dt>02 &nbsp; Pixel masks</dt><dd>Choose Mask to isolate the changed pixels. Look at the ends of a thin crack to see how closely the label follows its shape.</dd>
 <dt>03 &nbsp; Detection labels</dt><dd>COCO records boxes in pixels. YOLO expresses their centers and sizes relative to the image. Choose the format your training tools accept.</dd></dl></div>
@@ -76,6 +76,7 @@
   <div><span class="bio-label">About the Founder</span>
     <h2 id="founder-name">Tabish Syed</h2>
     <div class="bio-title">AI Agent Architect<br />Founder of DataGenesis</div>
+    <a class="project-mail" href="mailto:tabishsyed05@gmail.com?subject=DataGenesis%20enquiry">Discuss your dataset <span aria-hidden="true">↗</span></a>
   </div>
   <div class="bio-links">
     <a href="tel:+917875012501"><b>Phone</b><span>+91 78750 12501</span></a>
